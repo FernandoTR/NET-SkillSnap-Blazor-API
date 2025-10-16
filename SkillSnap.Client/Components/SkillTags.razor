@@ -1,0 +1,44 @@
+﻿@page "/skills"
+@using SkillSnap.Client.Services
+@using SkillSnap.Shared.Models;
+@inject SkillService SkillService
+
+<h3>Skills</h3>
+
+@if (skills == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="tags">
+        @foreach (var skill in skills)
+        {
+            <span class="badge bg-info text-dark m-1">@skill.Name (@skill.Level)</span>
+        }
+    </div>
+}
+
+<button class="btn btn-success mt-2" @onclick="AddDummySkill">Add Test Skill</button>
+
+@code {
+    private List<Skill>? skills;
+
+    protected override async Task OnInitializedAsync()
+    {
+        skills = await SkillService.GetSkillsAsync();
+    }
+
+    private async Task AddDummySkill()
+    {
+        var newSkill = new Skill
+        {
+            Name = "NewSkill",
+            Level = "Beginner",
+            PortfolioUserId = 1
+        };
+
+        await SkillService.AddSkillAsync(newSkill);
+        skills = await SkillService.GetSkillsAsync();
+    }
+}

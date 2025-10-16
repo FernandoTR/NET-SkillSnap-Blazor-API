@@ -1,0 +1,40 @@
+﻿@page "/register"
+@inject HttpClient Http
+@inject NavigationManager NavManager
+
+<h3>Register</h3>
+
+<EditForm Model="regModel" OnValidSubmit="HandleRegister">
+    <InputText @bind-Value="regModel.FullName" placeholder="Full Name" />
+    <InputText @bind-Value="regModel.Email" placeholder="Email" />
+    <InputText @bind-Value="regModel.Password" type="password" placeholder="Password" />
+    <button type="submit" class="btn btn-success">Register</button>
+</EditForm>
+
+<p>@message</p>
+
+@code {
+    private RegisterModel regModel = new();
+    private string message = "";
+
+    private async Task HandleRegister()
+    {
+        var response = await Http.PostAsJsonAsync("https://localhost:5000/api/auth/register", regModel);
+        if (response.IsSuccessStatusCode)
+        {
+            message = "Registration successful!";
+            NavManager.NavigateTo("/login");
+        }
+        else
+        {
+            message = "Registration failed.";
+        }
+    }
+
+    public class RegisterModel
+    {
+        public string FullName { get; set; } = "";
+        public string Email { get; set; } = "";
+        public string Password { get; set; } = "";
+    }
+}

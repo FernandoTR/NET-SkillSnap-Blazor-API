@@ -1,0 +1,45 @@
+﻿@page "/projects"
+@using SkillSnap.Client.Services
+@using SkillSnap.Shared.Models;
+@inject ProjectService ProjectService
+
+<h3>Projects</h3>
+
+@if (projects == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <ul>
+        @foreach (var project in projects)
+        {
+            <li>@project.Title - @project.Description</li>
+        }
+    </ul>
+}
+
+<button class="btn btn-primary" @onclick="AddDummyProject">Add Test Project</button>
+
+@code {
+    private List<Project>? projects;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projects = await ProjectService.GetProjectsAsync();
+    }
+
+    private async Task AddDummyProject()
+    {
+        var newProject = new Project
+        {
+            Title = "New API Project",
+            Description = "Added via Blazor POST",
+            ImageUrl = "https://via.placeholder.com/100",
+            PortfolioUserId = 1
+        };
+
+        await ProjectService.AddProjectAsync(newProject);
+        projects = await ProjectService.GetProjectsAsync();
+    }
+}

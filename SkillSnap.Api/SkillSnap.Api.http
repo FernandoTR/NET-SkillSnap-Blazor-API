@@ -1,0 +1,100 @@
+@SkillSnap.Api_HostAddress = http://localhost:5199
+
+
+# -------------------------------
+# SkillSnap API - Pruebas
+# -------------------------------
+
+# 1? Seed data
+POST {{SkillSnap.Api_HostAddress}}/api/seed
+Content-Type: application/json
+
+###
+
+# 2? Register new user
+POST {{SkillSnap.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "fullName": "Test User",
+  "password": "Password123!"
+}
+
+###
+
+# 3? Login user
+POST {{SkillSnap.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "Password123!"
+}
+
+# Guardar el token de respuesta
+# En REST Client puedes usar: {{token}} para reutilizar
+
+###
+
+# 4? Get all projects (público)
+GET {{SkillSnap.Api_HostAddress}}/api/projects
+
+###
+
+# 5? Get all skills (público)
+GET {{SkillSnap.Api_HostAddress}}/api/skills
+
+###
+
+# 6? Add a new project (requiere JWT)
+POST {{SkillSnap.Api_HostAddress}}/api/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "New Project",
+  "description": "A sample project added via REST Client",
+  "imageUrl": "https://via.placeholder.com/150",
+  "portfolioUserId": 1
+}
+
+###
+
+# 7? Add a new skill (requiere JWT)
+POST {{SkillSnap.Api_HostAddress}}/api/skills
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "ASP.NET Core",
+  "level": "Advanced",
+  "portfolioUserId": 1
+}
+
+###
+
+# 8? Update a project (requiere JWT)
+PUT {{SkillSnap.Api_HostAddress}}/api/projects/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "Updated Project",
+  "description": "Updated via REST Client",
+  "imageUrl": "https://via.placeholder.com/150",
+  "portfolioUserId": 1
+}
+
+###
+
+# 9? Delete a project (requiere JWT)
+DELETE {{SkillSnap.Api_HostAddress}}/api/projects/1
+Authorization: Bearer {{token}}
+
+###
+
+# 10? Get protected projects after login
+GET {{SkillSnap.Api_HostAddress}}/api/projects
+Authorization: Bearer {{token}}
